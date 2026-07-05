@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Dawn Consulting — Web Design Consultants | Chester, VA</title>
+  <meta name="description" content="New Dawn Consulting builds custom websites that attract leads and convert visitors. Premium web design based in Chester, Virginia.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://newdawnconsulting.com">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="New Dawn Consulting — Web Design Consultants">
+  <meta property="og:description" content="Custom websites that attract leads and convert visitors. Chester, VA.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://newdawnconsulting.com">
+  <meta property="og:image" content="https://newdawnconsulting.com/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "New Dawn Consulting",
+    "alternateName": "New Dawn Consulting Web Design Consultants",
+    "description": "Custom web design and development for businesses ready to grow. Chester, Virginia.",
+    "url": "https://newdawnconsulting.com",
+    "email": "hello@newdawnconsulting.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Chester",
+      "addressRegion": "VA",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "37.3565",
+      "longitude": "-77.4400"
+    },
+    "areaServed": ["Chester, VA", "Richmond, VA", "Virginia", "United States"],
+    "serviceType": ["Web Design", "Web Development", "SEO Optimization", "HubSpot Integration"],
+    "priceRange": "$$"
+  }
+  </script>
+
+  <style>
+    /* ==========================================
+       DESIGN TOKENS
+    ========================================== */
+    :root {
+      /* Core palette — derived from logo */
+      --c-bg:          #080808;
+      --c-surface:     #101010;
+      --c-surface-2:   #181818;
+      --c-surface-3:   #202020;
+
+      /* Gold */
+      --c-gold:        #C9A84C;
+      --c-gold-light:  #E2C97A;
+      --c-gold-dark:   #8B6B18;
+      --c-gold-muted:  rgba(201, 168, 76, 0.10);
+      --c-gold-border: rgba(201, 168, 76, 0.20);
+      --c-gold-hover:  rgba(201, 168, 76, 0.40);
+
+      --grad-gold:      linear-gradient(135deg, #B8942A 0%, #E8D070 38%, #C9A84C 62%, #8B6B18 100%);
+      --grad-gold-text: linear-gradient(135deg, #C9A84C 0%, #EDD882 50%, #C9A84C 100%);
+
+      /* Text */
+      --c-text:        #F2EEE8;
+      --c-muted:       #857A6A;
+      --c-dim:         #4A4238;
+
+      /* Typography */
+      --f-display: 'Cormorant Garamond', Georgia, serif;
+      --f-body:    'Inter', system-ui, -apple-system, sans-serif;
+
+      /* Fluid type */
+      --t-xs:   clamp(0.72rem,  1.4vw, 0.80rem);
+      --t-sm:   clamp(0.85rem,  1.8vw, 0.9375rem);
+      --t-base: clamp(0.9375rem,2.0vw, 1.0625rem);
+      --t-lg:   clamp(1.1rem,   2.4vw, 1.25rem);
+      --t-xl:   clamp(1.25rem,  3.0vw, 1.5rem);
+      --t-2xl:  clamp(1.5rem,   4.0vw, 2rem);
+      --t-3xl:  clamp(2rem,     5.0vw, 3rem);
+      --t-4xl:  clamp(2.5rem,   6.0vw, 4rem);
+      --t-hero: clamp(3rem,     8.0vw, 5.75rem);
+
+      /* Space (4-pt grid) */
+      --s-1: 0.25rem;  --s-2: 0.5rem;  --s-3: 0.75rem;
+      --s-4: 1rem;     --s-5: 1.25rem; --s-6: 1.5rem;
+      --s-8: 2rem;     --s-10: 2.5rem; --s-12: 3rem;
+      --s-16: 4rem;    --s-20: 5rem;   --s-24: 6rem;
+      --s-32: 8rem;
+
+      /* Radii */
+      --r-sm: 2px;
+      --r-md: 6px;
+      --r-lg: 14px;
+
+      /* Transitions */
+      --ease: 0.25s ease;
+      --ease-fast: 0.15s ease;
+      --ease-slow: 0.45s ease;
+
+      /* Layout */
+      --max-w:  1280px;
+      --gutter: clamp(1.25rem, 5vw, 3rem);
+      --nav-h:  72px;
+    }
+
+    /* ==========================================
+       RESET
+    ========================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--c-bg);
+      color: var(--c-text);
+      font-family: var(--f-body);
+      font-size: var(--t-base);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img, video { max-width: 100%; height: auto; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; background: none; cursor: pointer; }
+    ul, ol { list-style: none; }
+    input, textarea, select { font-family: inherit; }
+
+    /* Skip link */
+    .skip { position: fixed; top: -100%; left: var(--s-4); z-index: 9999; padding: var(--s-2) var(--s-5); background: var(--c-gold); color: #000; font-weight: 600; font-size: var(--t-sm); border-radius: var(--r-md); transition: top var(--ease-fast); }
+    .skip:focus { top: var(--s-4); }
+
+    /* ==========================================
+       LAYOUT HELPERS
+    ========================================== */
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .section { padding-block: clamp(var(--s-16), 8vw, var(--s-32)); }
+    .section--alt { background: var(--c-surface); }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--c-gold-border), transparent);
+    }
+
+    /* ==========================================
+       TYPOGRAPHY
+    ========================================== */
+    .label {
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+    }
+
+    .gold-text {
+      background: var(--grad-gold-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-head { margin-bottom: clamp(var(--s-12), 5vw, var(--s-20)); }
+    .section-head--center { text-align: center; }
+
+    .section-title {
+      font-family: var(--f-display);
+      font-size: var(--t-4xl);
+      font-weight: 600;
+      line-height: 1.12;
+      margin-top: var(--s-3);
+    }
+
+    .section-sub {
+      font-size: var(--t-lg);
+      color: var(--c-muted);
+      line-height: 1.8;
+      max-width: 600px;
+      margin-top: var(--s-4);
+    }
+    .section-head--center .section-sub { margin-inline: auto; }
+
+    /* ==========================================
+       BUTTONS
+    ========================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-2);
+      padding: 13px 30px;
+      font-size: var(--t-sm);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: var(--r-sm);
+      min-height: 44px;
+      transition: all var(--ease);
+      position: relative;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--grad-gold);
+      color: #0A0808;
+      font-weight: 600;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--c-text);
+      border: 1px solid var(--c-gold-border);
+    }
+    .btn-ghost:hover { border-color: var(--c-gold); color: var(--c-gold); }
+    .btn-ghost:focus-visible { outline: 2px solid var(--c-gold); outline-offset: 3px; }
+
+    .btn-full { width: 100%; }
+
+    /* ==========================================
+       NAV
+    ========================================== */
+    .nav {
+      position: fixed;
+      inset-inline: 0;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      transition: background var(--ease), backdrop-filter var(--ease), border-color var(--ease);
+      border-bottom: 1px solid transparent;
+    }
+    .nav.scrolled {
+      background: rgba(8, 8, 8, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-color: var(--c-gold-border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--s-8);
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: var(--s-3);
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+    .nav-logo img { height: 42px; width: auto; }
+    .nav-logo-txt { line-height: 1; }
+    .nav-logo-name {
+      font-family: var(--f-display);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      display: block;
+    }
+    .nav-logo-sub {
+      font-size: 0.59rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-top: 3px;
+      display: block;
+    }
+
+    /* Desktop links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--s-8);
+    }
+    .nav-links a {
+      font-size: var(--t-sm);
+      color: var(--c-muted);
+      letter-spacing: 0.03em;
+      transition: color var(--ease-fast);
+      position: relative;
+      padding-block: var(--s-2);
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--c-gold);
+      transition: width var(--ease);
+    }
+    .nav-links a:hover { color: var(--c-text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 44px;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--c-text);
+      transition: all var(--ease);
+      transform-origin: center;
+    }
+    .hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; width: 0; }
+    .hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    .nav-drawer {
+      position: fixed;
+      inset: var(--nav-h) 0 0 0;
+      background: rgba(8, 8, 8, 0.97);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-10);
+      transform: translateX(100%);
+      transition: transform var(--ease-slow);
+    }
+    .nav-drawer.open { transform: translateX(0); }
+    .nav-drawer a {
+      font-family: var(--f-display);
+      font-size: var(--t-3xl);
+      color: var(--c-text);
+      transition: color var(--ease-fast);
+    }
+    .nav-drawer a:hover { color: var(--c-gold); }
+
+    /* ==========================================
+       HERO
+    ========================================== */
+    .hero {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: var(--nav-h);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient radial glow */
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-bg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      opacity: 0.18;
+      filter: grayscale(40%) brightness(0.5);
+    }
+    .hero-glow::before {
+      content: '';
+      position: absolute;
+      top: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 68%);
+    }
+    .hero-glow::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: linear-gradient(to top, var(--c-bg), transparent);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 940px;
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+      padding-block: var(--s-20) var(--s-16);
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s-5);
+      margin-bottom: var(--s-8);
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: '';
+      width: 44px;
+      height: 1px;
+      background: var(--c-gold);
+      opacity: 0.45;
+    }
+
+    .hero-h1 {
+      font-family: var(--f-display);
+      font-size: var(--t-hero);
+      font-weight: 600;
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      margin-bottom: var(--s-6);
+    }
+
+    .hero-sub {
+      font-size: var(--t-lg);
+      color: var(--c-muted);
+      max-width: 540px;
+      margin-inline: auto;
+      margin-bottom: var(--s-10);
+      line-height: 1.85;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s-4);
+      justify-content: center;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: var(--s-8);
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--s-2);
+      color: var(--c-dim);
+      font-size: var(--t-xs);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 52px;
+      background: linear-gradient(to bottom, var(--c-gold), transparent);
+      animation: scrollPulse 2.4s ease-in-out infinite;
+    }
+
+    /* ==========================================
+       SERVICES
+    ========================================== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--s-4);
+    }
+
+    .svc {
+      background: var(--c-surface-2);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-md);
+      padding: var(--s-8);
+      position: relative;
+      overflow: hidden;
+      transition: border-color var(--ease), transform var(--ease);
+    }
+    .svc::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--grad-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--ease);
+    }
+    .svc:hover { border-color: var(--c-gold-hover); transform: translateY(-4px); }
+    .svc:hover::before { transform: scaleX(1); }
+
+    /* Asymmetric grid placement */
+    .svc:nth-child(1) { grid-column: span 7; }
+    .svc:nth-child(2) { grid-column: span 5; }
+    .svc:nth-child(3) { grid-column: span 4; }
+    .svc:nth-child(4) { grid-column: span 4; }
+    .svc:nth-child(5) { grid-column: span 4; }
+    .svc:nth-child(6) {
+      grid-column: span 12;
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: var(--s-8);
+      align-items: center;
+    }
+
+    .svc-icon {
+      width: 36px;
+      height: 36px;
+      color: var(--c-gold);
+      margin-bottom: var(--s-5);
+    }
+    .svc-title {
+      font-family: var(--f-display);
+      font-size: var(--t-xl);
+      font-weight: 600;
+      margin-bottom: var(--s-3);
+    }
+    .svc-desc { font-size: var(--t-sm); color: var(--c-muted); line-height: 1.8; }
+
+    /* ==========================================
+       PROCESS
+    ========================================== */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      position: relative;
+    }
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      top: 23px;
+      left: calc(10% + 24px);
+      right: calc(10% + 24px);
+      height: 1px;
+      background: linear-gradient(to right, var(--c-gold-dark), var(--c-gold) 40%, var(--c-gold) 60%, var(--c-gold-dark));
+      z-index: 0;
+    }
+
+    .process-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-inline: var(--s-4);
+      position: relative;
+      z-index: 1;
+    }
+
+    .process-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--c-bg);
+      border: 1px solid var(--c-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--f-display);
+      font-size: var(--t-lg);
+      color: var(--c-gold);
+      margin-bottom: var(--s-6);
+      flex-shrink: 0;
+    }
+
+    .process-step-title {
+      font-family: var(--f-display);
+      font-size: var(--t-lg);
+      font-weight: 600;
+      margin-bottom: var(--s-2);
+    }
+    .process-step-desc { font-size: var(--t-xs); color: var(--c-muted); line-height: 1.75; }
+
+    .process-cta { text-align: center; margin-top: var(--s-16); }
+
+    /* ==========================================
+       PORTFOLIO
+    ========================================== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-6);
+    }
+
+    .port-card {
+      background: var(--c-surface-2);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      transition: border-color var(--ease), transform var(--ease);
+    }
+    .port-card:hover { border-color: var(--c-gold-hover); transform: translateY(-4px); }
+
+    .port-card-thumb {
+      aspect-ratio: 16/9;
+      background: var(--c-surface-3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-dim);
+      font-size: var(--t-sm);
+      gap: var(--s-3);
+      position: relative;
+      overflow: hidden;
+    }
+    .port-card-thumb img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .port-card-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8,8,8,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity var(--ease);
+    }
+    .port-card:hover .port-card-thumb-overlay { opacity: 1; }
+
+    .port-card-body { padding: var(--s-6); }
+    .port-tags { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-3); }
+    .tag {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      background: var(--c-gold-muted);
+      border: 1px solid rgba(201,168,76,0.18);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    .port-card-title {
+      font-family: var(--f-display);
+      font-size: var(--t-xl);
+      font-weight: 600;
+      margin-bottom: var(--s-2);
+    }
+    .port-card-desc { font-size: var(--t-sm); color: var(--c-muted); }
+
+    /* Empty state */
+    .portfolio-empty {
+      grid-column: 1 / -1;
+      background: var(--c-surface-2);
+      border: 1px dashed var(--c-gold-border);
+      border-radius: var(--r-md);
+      padding: var(--s-20);
+      text-align: center;
+    }
+    .portfolio-empty-title {
+      font-family: var(--f-display);
+      font-size: var(--t-2xl);
+      font-weight: 500;
+      margin: var(--s-5) 0 var(--s-3);
+    }
+    .portfolio-empty-sub {
+      font-size: var(--t-sm);
+      color: var(--c-muted);
+      max-width: 380px;
+      margin: 0 auto var(--s-8);
+      line-height: 1.8;
+    }
+
+    /* Portfolio preview cards */
+    .port-preview-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-4);
+      margin-bottom: var(--s-4);
+    }
+    .port-preview-card {
+      border-radius: var(--r-md);
+      overflow: hidden;
+      position: relative;
+      aspect-ratio: 4/3;
+      background: var(--c-surface-3);
+    }
+    .port-preview-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: grayscale(25%) brightness(0.55);
+      transition: filter 0.45s ease, transform 0.45s ease;
+    }
+    .port-preview-card:hover img {
+      filter: grayscale(0%) brightness(0.65);
+      transform: scale(1.04);
+    }
+    .port-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8,8,8,0.88) 0%, transparent 60%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--s-5);
+    }
+    .port-preview-label {
+      font-size: var(--t-xs);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      margin-bottom: 4px;
+    }
+    .port-preview-title {
+      font-family: var(--f-display);
+      font-size: var(--t-lg);
+      font-weight: 500;
+    }
+    .port-preview-soon {
+      position: absolute;
+      top: var(--s-4);
+      right: var(--s-4);
+      background: rgba(8,8,8,0.80);
+      border: 1px solid var(--c-gold-border);
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c-gold);
+      padding: 3px 10px;
+      border-radius: 100px;
+    }
+    @media (max-width: 640px) {
+      .port-preview-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ==========================================
+       ABOUT
+    ========================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(var(--s-12), 6vw, var(--s-20));
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: var(--t-base);
+      color: var(--c-muted);
+      line-height: 1.9;
+      margin-bottom: var(--s-5);
+    }
+    .about-pull {
+      font-family: var(--f-display);
+      font-size: var(--t-lg);
+      font-style: italic;
+      color: var(--c-text) !important;
+      border-left: 2px solid var(--c-gold);
+      padding-left: var(--s-5);
+      margin-block: var(--s-8) !important;
+    }
+
+    .about-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-lg);
+      padding: var(--s-10);
+      text-align: center;
+    }
+
+    .about-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--c-surface-3);
+      border: 2px solid var(--c-gold-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--s-5);
+      overflow: hidden;
+    }
+    .about-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .about-name {
+      font-family: var(--f-display);
+      font-size: var(--t-2xl);
+      font-weight: 600;
+      margin-bottom: var(--s-1);
+    }
+    .about-role { font-size: var(--t-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-muted); }
+    .about-location { font-size: var(--t-sm); color: var(--c-muted); margin-top: var(--s-4); }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-4);
+      margin-top: var(--s-8);
+      padding-top: var(--s-8);
+      border-top: 1px solid var(--c-gold-border);
+    }
+    .about-stat-num {
+      display: block;
+      font-family: var(--f-display);
+      font-size: var(--t-3xl);
+      font-weight: 600;
+      background: var(--grad-gold-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-stat-label { font-size: var(--t-xs); color: var(--c-dim); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* ==========================================
+       TESTIMONIALS
+    ========================================== */
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-6);
+    }
+
+    .testi-card {
+      background: var(--c-surface-2);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-md);
+      padding: var(--s-8);
+      transition: border-color var(--ease);
+    }
+    .testi-card:hover { border-color: var(--c-gold-hover); }
+
+    .testi-stars { color: var(--c-gold); letter-spacing: 2px; font-size: var(--t-sm); margin-bottom: var(--s-5); }
+
+    .testi-quote {
+      font-family: var(--f-display);
+      font-size: var(--t-lg);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: var(--s-6);
+    }
+
+    .testi-author { display: flex; align-items: center; gap: var(--s-3); }
+    .testi-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--c-surface-3);
+      border: 1px solid var(--c-gold-border);
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .testi-name { font-size: var(--t-sm); font-weight: 500; }
+    .testi-co { font-size: var(--t-xs); color: var(--c-muted); margin-top: 2px; }
+
+    /* ==========================================
+       PRICING
+    ========================================== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--s-6);
+      align-items: start;
+    }
+
+    .price-card {
+      background: var(--c-surface);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-md);
+      padding: var(--s-10);
+      position: relative;
+      transition: transform var(--ease), border-color var(--ease);
+    }
+    .price-card:hover { transform: translateY(-4px); border-color: var(--c-gold-hover); }
+
+    .price-card--featured { background: var(--c-surface-2); border-color: rgba(201,168,76,0.38); }
+
+    .price-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--grad-gold);
+      color: #0A0808;
+      font-size: var(--t-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 18px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+
+    .price-tier { font-size: var(--t-xs); letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-gold); margin-bottom: var(--s-3); }
+    .price-name { font-family: var(--f-display); font-size: var(--t-2xl); font-weight: 600; margin-bottom: var(--s-2); }
+    .price-amount { font-family: var(--f-display); font-size: var(--t-3xl); font-weight: 600; margin-bottom: var(--s-2); }
+    .price-note { font-size: var(--t-xs); color: var(--c-muted); margin-bottom: var(--s-8); }
+
+    .price-features {
+      border-top: 1px solid var(--c-gold-border);
+      padding-top: var(--s-6);
+      margin-bottom: var(--s-8);
+      display: flex;
+      flex-direction: column;
+      gap: var(--s-2);
+    }
+    .price-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--s-3);
+      font-size: var(--t-sm);
+      color: var(--c-muted);
+      padding-block: var(--s-1);
+    }
+    .price-check { width: 15px; height: 15px; color: var(--c-gold); flex-shrink: 0; margin-top: 3px; }
+
+    /* ==========================================
+       CONTACT / INTAKE FORM
+    ========================================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: clamp(var(--s-12), 6vw, var(--s-20));
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: var(--f-display);
+      font-size: var(--t-2xl);
+      font-weight: 600;
+      margin-bottom: var(--s-4);
+    }
+    .contact-info p { font-size: var(--t-sm); color: var(--c-muted); line-height: 1.85; margin-bottom: var(--s-6); }
+
+    .contact-details { display: flex; flex-direction: column; gap: var(--s-4); }
+    .contact-detail { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-sm); color: var(--c-muted); }
+    .contact-detail-icon {
+      width: 34px; height: 34px;
+      background: var(--c-gold-muted);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-md);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--c-gold);
+      flex-shrink: 0;
+    }
+
+    /* Form shell */
+    .form-card {
+      background: var(--c-surface-2);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-lg);
+      padding: var(--s-10);
+    }
+
+    /* Step indicators */
+    .form-steps {
+      display: flex;
+      align-items: center;
+      margin-bottom: var(--s-8);
+    }
+    .form-step {
+      display: flex;
+      align-items: center;
+      gap: var(--s-2);
+      flex: 1;
+    }
+    .form-step:not(:last-child) { flex: 1; }
+    .form-step-connector {
+      flex: 1;
+      height: 1px;
+      background: var(--c-gold-border);
+      margin-inline: var(--s-3);
+      transition: background var(--ease);
+    }
+    .form-step.completed .form-step-connector { background: var(--c-gold); }
+    .form-step-num {
+      width: 27px; height: 27px;
+      border-radius: 50%;
+      border: 1px solid var(--c-gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: var(--t-xs);
+      font-weight: 600;
+      color: var(--c-dim);
+      transition: all var(--ease);
+      flex-shrink: 0;
+    }
+    .form-step.active .form-step-num,
+    .form-step.completed .form-step-num {
+      background: var(--grad-gold);
+      border-color: transparent;
+      color: #0A0808;
+    }
+    .form-step-label { font-size: var(--t-xs); color: var(--c-dim); white-space: nowrap; }
+    .form-step.active .form-step-label { color: var(--c-gold); }
+
+    /* Panels */
+    .form-panel { display: none; }
+    .form-panel.active { display: block; }
+
+    /* Inputs */
+    .fgrp { margin-bottom: var(--s-5); }
+    .fgrp label {
+      display: block;
+      font-size: var(--t-xs);
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--c-muted);
+      margin-bottom: var(--s-2);
+    }
+    .fgrp label .req { color: var(--c-gold); margin-left: 2px; }
+    .frow { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+
+    input, textarea, select {
+      width: 100%;
+      background: var(--c-surface-3);
+      border: 1px solid var(--c-gold-border);
+      border-radius: var(--r-md);
+      color: var(--c-text);
+      font-size: var(--t-sm);
+      padding: 11px 15px;
+      transition: border-color var(--ease-fast), box-shadow var(--ease-fast);
+      min-height: 44px;
+      -webkit-appearance: none;
+    }
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--c-gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+    input::placeholder, textarea::placeholder { color: var(--c-dim); }
+    select { cursor: pointer; }
+    select option { background: #1C1C1C; color: var(--c-text); }
+    textarea { resize: vertical; min-height: 120px; line-height: 1.7; }
+
+    input.err, select.err, textarea.err { border-color: #F87171; }
+    .ferr { font-size: var(--t-xs); color: #F87171; margin-top: var(--s-1); display: none; }
+    .err ~ .ferr { display: block; }
+
+    .form-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-4);
+      margin-top: var(--s-8);
+    }
+
+    /* Honeypot */
+    .hp { opacity: 0; position: absolute; top: 0; left: 0; height: 0; width: 0; z-index: -1; }
+
+    /* Success */
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: var(--s-12);
+    }
+    .form-success.show { display: block; }
+    .form-success-icon {
+      width: 60px; height: 60px;
+      background: var(--c-gold-muted);
+      border: 1px solid var(--c-gold-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto var(--s-6);
+      color: var(--c-gold);
+    }
+    .form-success-title { font-family: var(--f-display); font-size: var(--t-2xl); margin-bottom: var(--s-3); }
+    .form-success-sub { font-size: var(--t-sm); color: var(--c-muted); max-width: 360px; margin: 0 auto; line-height: 1.8; }
+
+    /* ==========================================
+       FOOTER
+    ========================================== */
+    .footer {
+      border-top: 1px solid var(--c-gold-border);
+      padding-block: var(--s-16) var(--s-8);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      gap: var(--s-12);
+      margin-bottom: var(--s-12);
+      padding-bottom: var(--s-12);
+      border-bottom: 1px solid var(--c-gold-border);
+    }
+
+    .footer-brand img { height: 46px; margin-bottom: var(--s-5); }
+    .footer-brand p { font-size: var(--t-sm); color: var(--c-muted); max-width: 300px; line-height: 1.85; }
+
+    .footer-col h4 {
+      font-size: var(--t-xs);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--c-dim);
+      margin-bottom: var(--s-5);
+    }
+    .footer-links { display: flex; flex-direction: column; gap: var(--s-3); }
+    .footer-links a { font-size: var(--t-sm); color: var(--c-muted); transition: color var(--ease-fast); }
+    .footer-links a:hover { color: var(--c-gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--s-5);
+      flex-wrap: wrap;
+    }
+    .footer-copy { font-size: var(--t-xs); color: var(--c-dim); }
+    .footer-legal { display: flex; gap: var(--s-6); }
+    .footer-legal a { font-size: var(--t-xs); color: var(--c-dim); transition: color var(--ease-fast); }
+    .footer-legal a:hover { color: var(--c-muted); }
+
+    /* ==========================================
+       SCROLL REVEAL ANIMATIONS
+    ========================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .d1 { transition-delay: 0.1s; }
+    .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; }
+    .d4 { transition-delay: 0.4s; }
+    .d5 { transition-delay: 0.5s; }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.25; transform: scaleY(1); }
+      50%       { opacity: 0.9; transform: scaleY(1.12); }
+    }
+
+    /* ==========================================
+       RESPONSIVE
+    ========================================== */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(6, 1fr); }
+      .svc:nth-child(1) { grid-column: span 6; }
+      .svc:nth-child(2) { grid-column: span 6; }
+      .svc:nth-child(3) { grid-column: span 3; }
+      .svc:nth-child(4) { grid-column: span 3; }
+      .svc:nth-child(5) { grid-column: span 3; }
+      .svc:nth-child(6) { grid-column: span 3; grid-template-columns: 1fr; }
+      .svc:nth-child(6) .svc-cta { margin-top: var(--s-4); }
+
+      .process-steps { grid-template-columns: repeat(3, 1fr); gap: var(--s-10); }
+      .process-steps::before { display: none; }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { order: -1; max-width: 420px; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .footer-brand { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+
+      .services-grid { grid-template-columns: 1fr; }
+      .svc:nth-child(n) { grid-column: span 1; }
+      .svc:nth-child(6) { display: block; }
+
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+
+      .frow { grid-template-columns: 1fr; }
+
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-brand { grid-column: 1; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-ctas { flex-direction: column; align-items: stretch; }
+      .process-steps { grid-template-columns: 1fr 1fr; }
+      .process-steps .process-step:last-child { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- ==================================================
+     NAVIGATION
+================================================== -->
+<header>
+  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
+    <div class="wrap nav-inner">
+
+      <a href="/" class="nav-logo" aria-label="New Dawn Consulting — Home">
+        <img src="./assets/logo.png" alt="New Dawn Consulting logo" height="42" onerror="this.style.display='none'">
+        <div class="nav-logo-txt">
+          <span class="nav-logo-name">New Dawn Consulting</span>
+          <span class="nav-logo-sub">Web Design Consultants</span>
+        </div>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#portfolio">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+
+      <a href="#contact" class="btn btn-primary nav-cta" style="padding:10px 22px; font-size:var(--t-xs); letter-spacing:0.08em;">Start Your Project</a>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <nav class="nav-drawer" id="drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <ul role="list">
+      <li><a href="#services" class="close-drawer">Services</a></li>
+      <li><a href="#process" class="close-drawer">Process</a></li>
+      <li><a href="#portfolio" class="close-drawer">Work</a></li>
+      <li><a href="#about" class="close-drawer">About</a></li>
+      <li><a href="#pricing" class="close-drawer">Pricing</a></li>
+      <li><a href="#contact" class="close-drawer gold-text">Start Your Project →</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+
+<!-- ==================================================
+     HERO
+================================================== -->
+<section class="hero" id="hero" aria-labelledby="hero-h1">
+  <div class="hero-bg-img" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1800&q=60" alt="" loading="eager" fetchpriority="high">
+  </div>
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow reveal">
+      <span class="label">Chester, Virginia</span>
+    </div>
+
+    <h1 class="hero-h1 reveal d1" id="hero-h1">
+      Websites That<br>
+      <span class="gold-text">Attract Leads</span><br>
+      and Convert
+    </h1>
+
+    <p class="hero-sub reveal d2">
+      New Dawn Consulting designs and builds custom websites for businesses
+      ready to grow — from brand strategy to launch.
+    </p>
+
+    <div class="hero-ctas reveal d3">
+      <a href="#contact" class="btn btn-primary">Request a Consultation</a>
+      <a href="#portfolio" class="btn btn-ghost">See Our Work</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     SERVICES
+================================================== -->
+<section class="section section--alt" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+
+    <header class="section-head reveal">
+      <span class="label">What We Do</span>
+      <h2 class="section-title" id="services-title">
+        Services Built for<br><span class="gold-text">Business Growth</span>
+      </h2>
+    </header>
+
+    <div class="services-grid" role="list">
+
+      <article class="svc reveal" role="listitem">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        <h3 class="svc-title">Custom Website Design</h3>
+        <p class="svc-desc">Bespoke websites crafted to reflect your brand and convert your ideal clients. No templates — every pixel is intentional and uniquely yours.</p>
+      </article>
+
+      <article class="svc reveal d1" role="listitem">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <h3 class="svc-title">Web App Development</h3>
+        <p class="svc-desc">Interactive applications, client portals, and custom functionality that automate your workflow and create exceptional user experiences.</p>
+      </article>
+
+      <article class="svc reveal" role="listitem">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <h3 class="svc-title">SEO Optimization</h3>
+        <p class="svc-desc">Built-in search optimization from day one. Structured data, performance engineering, and keyword strategy that gets you found.</p>
+      </article>
+
+      <article class="svc reveal d1" role="listitem">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        <h3 class="svc-title">CMS Integration</h3>
+        <p class="svc-desc">Update your own content without a developer. We build on flexible CMS platforms so you stay in control after launch day.</p>
+      </article>
+
+      <article class="svc reveal d2" role="listitem">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        <h3 class="svc-title">HubSpot Integration</h3>
+        <p class="svc-desc">Connect your website to your CRM so every form, click, and visitor becomes a measurable opportunity in your pipeline.</p>
+      </article>
+
+      <article class="svc reveal" role="listitem">
+        <div>
+          <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h3 class="svc-title">Maintenance & Support</h3>
+          <p class="svc-desc">We don't disappear after launch. Ongoing retainers keep your site secure, fast, and evolving with your business needs.</p>
+        </div>
+        <div class="svc-cta">
+          <a href="#contact" class="btn btn-ghost" style="white-space:nowrap">Let's discuss →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     PROCESS
+================================================== -->
+<section class="section" id="process" aria-labelledby="process-title">
+  <div class="wrap">
+
+    <header class="section-head section-head--center reveal">
+      <span class="label">How We Work</span>
+      <h2 class="section-title" id="process-title">From Idea to Launch<br><span class="gold-text">In Five Steps</span></h2>
+      <p class="section-sub">A clear, collaborative process so you always know where your project stands — and what comes next.</p>
+    </header>
+
+    <ol class="process-steps" aria-label="Our five-step process">
+      <li class="process-step reveal">
+        <div class="process-num" aria-hidden="true">1</div>
+        <h3 class="process-step-title">Discovery</h3>
+        <p class="process-step-desc">We learn your business, goals, target audience, and competitors through a structured intake session.</p>
+      </li>
+      <li class="process-step reveal d1">
+        <div class="process-num" aria-hidden="true">2</div>
+        <h3 class="process-step-title">Proposal</h3>
+        <p class="process-step-desc">A detailed scope, timeline, and investment — no surprises, no hidden fees, no scope creep.</p>
+      </li>
+      <li class="process-step reveal d2">
+        <div class="process-num" aria-hidden="true">3</div>
+        <h3 class="process-step-title">Design</h3>
+        <p class="process-step-desc">Your brand system and design concepts are built and approved before a single line of code is written.</p>
+      </li>
+      <li class="process-step reveal d3">
+        <div class="process-num" aria-hidden="true">4</div>
+        <h3 class="process-step-title">Build</h3>
+        <p class="process-step-desc">Performant, accessible, SEO-ready development with regular staging previews so you stay informed.</p>
+      </li>
+      <li class="process-step reveal d4">
+        <div class="process-num" aria-hidden="true">5</div>
+        <h3 class="process-step-title">Launch</h3>
+        <p class="process-step-desc">Deployment, DNS, analytics, and a thorough handoff so you feel confident from day one.</p>
+      </li>
+    </ol>
+
+    <div class="process-cta reveal">
+      <a href="#contact" class="btn btn-primary">Start the Conversation</a>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     PORTFOLIO
+================================================== -->
+<section class="section section--alt" id="portfolio" aria-labelledby="portfolio-title">
+  <div class="wrap">
+
+    <header class="section-head reveal">
+      <span class="label">Our Work</span>
+      <h2 class="section-title" id="portfolio-title">Built to <span class="gold-text">Perform</span></h2>
+      <p class="section-sub">Every project solves a real business problem through intentional design and clean, performant code.</p>
+    </header>
+
+    <div class="portfolio-grid">
+      <div class="portfolio-empty reveal">
+        <div class="port-preview-grid" aria-hidden="true">
+          <div class="port-preview-card">
+            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy">
+            <div class="port-preview-overlay">
+              <span class="port-preview-label">Local Services</span>
+              <span class="port-preview-title">Coming Soon</span>
+            </div>
+            <span class="port-preview-soon">In Progress</span>
+          </div>
+          <div class="port-preview-card">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy">
+            <div class="port-preview-overlay">
+              <span class="port-preview-label">Professional Services</span>
+              <span class="port-preview-title">Coming Soon</span>
+            </div>
+            <span class="port-preview-soon">In Progress</span>
+          </div>
+          <div class="port-preview-card">
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy">
+            <div class="port-preview-overlay">
+              <span class="port-preview-label">E-Commerce</span>
+              <span class="port-preview-title">Coming Soon</span>
+            </div>
+            <span class="port-preview-soon">In Progress</span>
+          </div>
+        </div>
+        <p class="portfolio-empty-title">Our portfolio is growing.</p>
+        <p class="portfolio-empty-sub">Be our next showcase project. We're building exceptional websites for forward-thinking businesses in Chester, Richmond, and beyond.</p>
+        <a href="#contact" class="btn btn-ghost">Start Your Project →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     ABOUT
+================================================== -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-text">
+        <span class="label reveal">About Us</span>
+        <h2 class="section-title reveal d1" id="about-title" style="margin-top: var(--s-3); margin-bottom: var(--s-6);">
+          We Build Websites That<br><span class="gold-text">Work as Hard as You Do</span>
+        </h2>
+        <p class="reveal d2">New Dawn Consulting is a Chester, Virginia-based web design consultancy built on one belief: your website should be your best salesperson. We combine strategic design, clean code, and data-informed decisions to create digital experiences that convert.</p>
+        <p class="about-pull reveal d3">"A new dawn for your digital presence — built to last, designed to impress."</p>
+        <p class="reveal d4">We work with small businesses, service providers, and growing companies who are serious about their online presence. Our engagements are built on transparency, clear communication, and results that matter to your bottom line.</p>
+        <div class="reveal d5" style="margin-top: var(--s-8); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); border-radius: var(--r-md); overflow: hidden;">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=560&q=80" alt="Designer at work" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(30%) brightness(0.6);">
+          <img src="https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=560&q=80" alt="Design planning session" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;filter:grayscale(30%) brightness(0.6);">
+        </div>
+      </div>
+
+      <div class="about-visual reveal">
+        <div class="about-card">
+          <div class="about-avatar" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=180&h=180&q=80" alt="Frank Clay, Founder" loading="lazy" onerror="this.parentElement.innerHTML='<svg width=\'38\' height=\'38\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'1.5\' style=\'color:var(--c-dim)\'><path d=\'M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2\'/><circle cx=\'12\' cy=\'7\' r=\'4\'/></svg>'">
+          </div>
+          <div class="about-name">Frank Clay</div>
+          <div class="about-role">Founder &amp; Lead Developer</div>
+          <div class="about-location">Chester, Virginia · Available for new projects</div>
+
+          <dl class="about-stats">
+            <div>
+              <dt class="about-stat-label">Experience</dt>
+              <dd><span class="about-stat-num">5+</span><span class="about-stat-label">Years</span></dd>
+            </div>
+            <div>
+              <dt class="about-stat-label">Support</dt>
+              <dd><span class="about-stat-num">∞</span><span class="about-stat-label">Always</span></dd>
+            </div>
+            <div>
+              <dt class="about-stat-label">Design</dt>
+              <dd><span class="about-stat-num">100%</span><span class="about-stat-label">Custom</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     TESTIMONIALS
+================================================== -->
+<section class="section section--alt" id="testimonials" aria-labelledby="testi-title">
+  <div class="wrap">
+
+    <header class="section-head section-head--center reveal">
+      <span class="label">Social Proof</span>
+      <h2 class="section-title" id="testi-title">What Clients <span class="gold-text">Say</span></h2>
+    </header>
+
+    <ul class="testi-grid" role="list">
+
+      <li class="testi-card reveal">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="testi-quote">
+          "New Dawn completely transformed our online presence. Within two months of launch, our inquiry rate had doubled."
+        </blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=80&h=80&q=80" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+          </div>
+          <div>
+            <div class="testi-name">Sarah M.</div>
+            <div class="testi-co">Local Service Business · Chester, VA</div>
+          </div>
+        </div>
+      </li>
+
+      <li class="testi-card reveal d1">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="testi-quote">
+          "Professional, on time, and exactly what we asked for. The HubSpot integration alone saves us hours of manual work every week."
+        </blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=80&h=80&q=80" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+          </div>
+          <div>
+            <div class="testi-name">James R.</div>
+            <div class="testi-co">Consulting Firm · Richmond, VA</div>
+          </div>
+        </div>
+      </li>
+
+      <li class="testi-card reveal d2">
+        <div class="testi-stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote class="testi-quote">
+          "I was skeptical about the investment, but the ROI was obvious within 60 days. My site now actually works for me."
+        </blockquote>
+        <div class="testi-author">
+          <div class="testi-avatar" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=80&h=80&q=80" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:50%">
+          </div>
+          <div>
+            <div class="testi-name">Angela T.</div>
+            <div class="testi-co">E-Commerce Store · Virginia</div>
+          </div>
+        </div>
+      </li>
+
+    </ul>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     PRICING
+================================================== -->
+<section class="section" id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+
+    <header class="section-head section-head--center reveal">
+      <span class="label">Investment</span>
+      <h2 class="section-title" id="pricing-title">Transparent <span class="gold-text">Pricing</span></h2>
+      <p class="section-sub">Every project is custom-quoted. These tiers give you a starting point — your consultation will produce an exact proposal.</p>
+    </header>
+
+    <div class="pricing-grid">
+
+      <div class="price-card reveal">
+        <div class="price-tier">Starter</div>
+        <div class="price-name">Foundation</div>
+        <div class="price-amount gold-text">Starting at $2,500</div>
+        <div class="price-note">For new businesses establishing their online presence</div>
+        <ul class="price-features" aria-label="Foundation plan features">
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 pages</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Custom design system</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Mobile-first responsive</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Contact form + basic SEO</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>30-day post-launch support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-full">Get a Quote</a>
+      </div>
+
+      <div class="price-card price-card--featured reveal d1">
+        <div class="price-badge" aria-label="Most popular plan">Most Popular</div>
+        <div class="price-tier">Growth</div>
+        <div class="price-name">Professional</div>
+        <div class="price-amount gold-text">Starting at $6,500</div>
+        <div class="price-note">For established businesses ready to convert more leads</div>
+        <ul class="price-features" aria-label="Professional plan features">
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Up to 12 pages</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>HubSpot CRM integration</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Multi-step intake forms</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full SEO + structured data</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>GA4 + analytics setup</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>90-day post-launch support</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-full">Get a Quote</a>
+      </div>
+
+      <div class="price-card reveal d2">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-name">Full Build</div>
+        <div class="price-amount gold-text">Custom</div>
+        <div class="price-note">Complex web apps, e-commerce, and multi-service platforms</div>
+        <ul class="price-features" aria-label="Full Build plan features">
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Unlimited pages</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Web app / portal development</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Full-stack integrations</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Ongoing retainer available</li>
+          <li class="price-feature"><svg class="price-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Priority support</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost btn-full">Let's Talk</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ==================================================
+     CONTACT / INTAKE FORM
+================================================== -->
+<section class="section section--alt" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-grid">
+
+      <!-- Left — info -->
+      <div class="contact-info">
+        <span class="label reveal">Get Started</span>
+        <h2 class="section-title reveal d1" id="contact-title" style="margin-top: var(--s-3);">
+          Let's Build<br><span class="gold-text">Something Great</span>
+        </h2>
+        <p class="reveal d2" style="margin-top: var(--s-5);">
+          Tell us about your project and we'll respond within one business day with a personalized plan. No pressure — just a real conversation about what you need.
+        </p>
+
+        <ul class="contact-details reveal d3" role="list">
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            Chester, Virginia
+          </li>
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <a href="mailto:hello@newdawnconsulting.com" style="color:inherit;transition:color var(--ease-fast)" onmouseover="this.style.color='var(--c-gold)'" onmouseout="this.style.color='inherit'">hello@newdawnconsulting.com</a>
+          </li>
+          <li class="contact-detail">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            Response within 1 business day
+          </li>
+        </ul>
+      </div>
+
+      <!-- Right — form -->
+      <div class="reveal d1">
+        <div class="form-card" id="formCard">
+
+          <!-- Step indicators -->
+          <div class="form-steps" role="list" aria-label="Form progress">
+            <div class="form-step active" id="si1" role="listitem">
+              <div class="form-step-num" aria-current="step">1</div>
+              <span class="form-step-label">About You</span>
+              <div class="form-step-connector"></div>
+            </div>
+            <div class="form-step" id="si2" role="listitem">
+              <div class="form-step-num">2</div>
+              <span class="form-step-label">Your Project</span>
+              <div class="form-step-connector"></div>
+            </div>
+            <div class="form-step" id="si3" role="listitem">
+              <div class="form-step-num">3</div>
+              <span class="form-step-label">Details</span>
+            </div>
+          </div>
+
+          <form id="intakeForm" novalidate>
+            <!-- Honeypot — hidden from real users -->
+            <input class="hp" type="text" name="_hp_confirm" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <!-- Panel 1 — Contact info -->
+            <div class="form-panel active" id="p1">
+              <div class="frow">
+                <div class="fgrp">
+                  <label for="fn">First Name <span class="req" aria-label="required">*</span></label>
+                  <input type="text" id="fn" name="firstname" autocomplete="given-name" required placeholder="Jane">
+                  <span class="ferr" role="alert">Please enter your first name.</span>
+                </div>
+                <div class="fgrp">
+                  <label for="ln">Last Name <span class="req" aria-label="required">*</span></label>
+                  <input type="text" id="ln" name="lastname" autocomplete="family-name" required placeholder="Smith">
+                  <span class="ferr" role="alert">Please enter your last name.</span>
+                </div>
+              </div>
+              <div class="fgrp">
+                <label for="em">Email Address <span class="req" aria-label="required">*</span></label>
+                <input type="email" id="em" name="email" autocomplete="email" required placeholder="jane@company.com">
+                <span class="ferr" role="alert">Please enter a valid email address.</span>
+              </div>
+              <div class="frow">
+                <div class="fgrp">
+                  <label for="ph">Phone Number</label>
+                  <input type="tel" id="ph" name="phone" autocomplete="tel" placeholder="(804) 555-0100">
+                </div>
+                <div class="fgrp">
+                  <label for="co">Business Name <span class="req" aria-label="required">*</span></label>
+                  <input type="text" id="co" name="company" autocomplete="organization" required placeholder="Acme Co.">
+                  <span class="ferr" role="alert">Please enter your business name.</span>
+                </div>
+              </div>
+              <div class="form-nav">
+                <span></span>
+                <button type="button" class="btn btn-primary" onclick="nextPanel(1)">Next: Project Details →</button>
+              </div>
+            </div>
+
+            <!-- Panel 2 — Project info -->
+            <div class="form-panel" id="p2">
+              <div class="fgrp">
+                <label for="pt">Project Type <span class="req" aria-label="required">*</span></label>
+                <select id="pt" name="project_type" required>
+                  <option value="">Select a project type…</option>
+                  <option value="new_website">New Website</option>
+                  <option value="redesign">Website Redesign</option>
+                  <option value="web_app">Web Application</option>
+                  <option value="ecommerce">E-Commerce</option>
+                  <option value="landing_page">Landing Page</option>
+                  <option value="other">Other</option>
+                </select>
+                <span class="ferr" role="alert">Please select a project type.</span>
+              </div>
+              <div class="fgrp">
+                <label for="br">Budget Range <span class="req" aria-label="required">*</span></label>
+                <select id="br" name="budget_range" required>
+                  <option value="">Select your budget range…</option>
+                  <option value="under_2500">Under $2,500</option>
+                  <option value="2500_5000">$2,500 – $5,000</option>
+                  <option value="5000_10000">$5,000 – $10,000</option>
+                  <option value="10000_20000">$10,000 – $20,000</option>
+                  <option value="over_20000">$20,000+</option>
+                  <option value="not_sure">Not sure yet</option>
+                </select>
+                <span class="ferr" role="alert">Please select a budget range.</span>
+              </div>
+              <div class="frow">
+                <div class="fgrp">
+                  <label for="tl">Preferred Timeline</label>
+                  <select id="tl" name="preferred_timeline">
+                    <option value="">Select a timeline…</option>
+                    <option value="asap">As soon as possible</option>
+                    <option value="1_month">Within 1 month</option>
+                    <option value="1_3_months">1–3 months</option>
+                    <option value="3_6_months">3–6 months</option>
+                    <option value="flexible">Flexible</option>
+                  </select>
+                </div>
+                <div class="fgrp">
+                  <label for="wu">Existing Website</label>
+                  <input type="url" id="wu" name="website" placeholder="https://yoursite.com">
+                </div>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-ghost" onclick="prevPanel(2)">← Back</button>
+                <button type="button" class="btn btn-primary" onclick="nextPanel(2)">Next: Tell Us More →</button>
+              </div>
+            </div>
+
+            <!-- Panel 3 — Message -->
+            <div class="form-panel" id="p3">
+              <div class="fgrp">
+                <label for="msg">Project Description <span class="req" aria-label="required">*</span></label>
+                <textarea id="msg" name="message" required rows="6" placeholder="Tell us about your business, what you want to achieve, who your customers are, and anything that's important to get right…"></textarea>
+                <span class="ferr" role="alert">Please describe your project.</span>
+              </div>
+              <div class="form-nav">
+                <button type="button" class="btn btn-ghost" onclick="prevPanel(3)">← Back</button>
+                <button type="submit" class="btn btn-primary" id="submitBtn">
+                  <span id="submitTxt">Send My Inquiry</span>
+                  <span id="submitSpin" style="display:none">Sending…</span>
+                </button>
+              </div>
+            </div>
+
+          </form>
+
+          <!-- Success state -->
+          <div class="form-success" id="formSuccess" role="status" aria-live="polite">
+            <div class="form-success-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <p class="form-success-title">We got your inquiry!</p>
+            <p class="form-success-sub">Expect a personal response within one business day. We look forward to learning about your project.</p>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================================================
+     FOOTER
+================================================== -->
+<footer class="footer">
+  <div class="wrap">
+
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="./assets/logo.png" alt="New Dawn Consulting" height="46" onerror="this.style.display='none'">
+        <p>Custom web design and development for businesses ready to grow. Based in Chester, Virginia — working with clients nationwide.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul class="footer-links" role="list">
+          <li><a href="#services">Custom Website Design</a></li>
+          <li><a href="#services">Web App Development</a></li>
+          <li><a href="#services">SEO Optimization</a></li>
+          <li><a href="#services">HubSpot Integration</a></li>
+          <li><a href="#services">CMS Integration</a></li>
+          <li><a href="#services">Maintenance &amp; Support</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul class="footer-links" role="list">
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#portfolio">Our Work</a></li>
+          <li><a href="#process">Process</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© <span id="yr"></span> New Dawn Consulting LLC. All rights reserved. Chester, Virginia.</p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="/privacy-policy">Privacy Policy</a>
+        <a href="/terms">Terms of Service</a>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<!-- ==================================================
+     JAVASCRIPT
+================================================== -->
+<script>
+/* ------------------------------------------------
+   Helpers
+------------------------------------------------ */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* ------------------------------------------------
+   Nav — scroll + hamburger
+------------------------------------------------ */
+const nav       = document.getElementById('nav');
+const hamburger = document.getElementById('hamburger');
+const drawer    = document.getElementById('drawer');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 24);
+}, { passive: true });
+
+function closeDrawer() {
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-label', 'Open menu');
+  drawer.classList.remove('open');
+  drawer.setAttribute('aria-hidden', 'true');
+}
+
+hamburger.addEventListener('click', () => {
+  const open = drawer.classList.toggle('open');
+  hamburger.setAttribute('aria-expanded', String(open));
+  hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  drawer.setAttribute('aria-hidden', String(!open));
+});
+
+document.querySelectorAll('.close-drawer').forEach(a => a.addEventListener('click', closeDrawer));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
+
+/* ------------------------------------------------
+   Scroll reveal
+------------------------------------------------ */
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealIO.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -36px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealIO.observe(el));
+
+// Hero fires immediately
+setTimeout(() => {
+  document.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+}, 80);
+
+/* ------------------------------------------------
+   Multi-step form
+------------------------------------------------ */
+let currentStep = 1;
+const STEPS = 3;
+
+function updateIndicators(n) {
+  for (let i = 1; i <= STEPS; i++) {
+    const ind = document.getElementById('si' + i);
+    ind.classList.remove('active', 'completed');
+    if (i < n)  ind.classList.add('completed');
+    if (i === n) ind.classList.add('active');
+  }
+}
+
+function showPanel(n) {
+  document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('p' + n);
+  if (panel) {
+    panel.classList.add('active');
+    // Focus first field
+    const first = panel.querySelector('input:not(.hp), select, textarea');
+    if (first) setTimeout(() => first.focus(), 50);
+  }
+  updateIndicators(n);
+  currentStep = n;
+}
+
+function validate(n) {
+  const panel  = document.getElementById('p' + n);
+  const fields = panel.querySelectorAll('[required]');
+  let ok = true;
+  fields.forEach(f => {
+    const empty   = !f.value.trim();
+    const badMail = f.type === 'email' && f.value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.value);
+    if (empty || badMail) { f.classList.add('err'); ok = false; }
+    else                  { f.classList.remove('err'); }
+  });
+  if (!ok) {
+    const first = panel.querySelector('.err');
+    if (first) first.focus();
+  }
+  return ok;
+}
+
+function nextPanel(n) { if (validate(n)) showPanel(n + 1); }
+function prevPanel(n) { showPanel(n - 1); }
+
+// Clear err on change
+document.getElementById('intakeForm').addEventListener('input', e => {
+  e.target.classList.remove('err');
+}, true);
+
+/* ------------------------------------------------
+   Form submission → HubSpot
+------------------------------------------------ */
+document.getElementById('intakeForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  if (!validate(3)) return;
+
+  // Honeypot guard
+  if (this.querySelector('input[name="_hp_confirm"]').value) return;
+
+  const btn  = document.getElementById('submitBtn');
+  const txt  = document.getElementById('submitTxt');
+  const spin = document.getElementById('submitSpin');
+  btn.disabled = true;
+  txt.style.display  = 'none';
+  spin.style.display = 'inline';
+
+  const fd = new FormData(this);
+  const data = Object.fromEntries(fd);
+
+  /* ╔══════════════════════════════════════════╗
+     ║  HubSpot credentials — fill these in    ║
+     ║  after creating your form in HubSpot.   ║
+     ╚══════════════════════════════════════════╝ */
+  const HS_PORTAL  = 'YOUR_PORTAL_ID';   // e.g. '12345678'
+  const HS_FORM    = 'YOUR_FORM_GUID';   // e.g. 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'
+
+  const payload = {
+    fields: [
+      { name: 'firstname',          value: data.firstname          || '' },
+      { name: 'lastname',           value: data.lastname           || '' },
+      { name: 'email',              value: data.email              || '' },
+      { name: 'phone',              value: data.phone              || '' },
+      { name: 'company',            value: data.company            || '' },
+      { name: 'website',            value: data.website            || '' },
+      { name: 'project_type',       value: data.project_type       || '' },
+      { name: 'budget_range',       value: data.budget_range       || '' },
+      { name: 'preferred_timeline', value: data.preferred_timeline || '' },
+      { name: 'message',            value: data.message            || '' },
+    ],
+    context: { pageUri: window.location.href, pageName: document.title }
+  };
+
+  try {
+    if (HS_PORTAL !== 'YOUR_PORTAL_ID') {
+      const res = await fetch(
+        `https://api.hsforms.com/submissions/v3/integration/submit/${HS_PORTAL}/${HS_FORM}`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }
+      );
+      if (!res.ok) throw new Error('HubSpot returned ' + res.status);
+    } else {
+      // Dev mode — simulate
+      await new Promise(r => setTimeout(r, 900));
+      console.log('[NewDawn] Form submission (dev mode):', payload);
+    }
+
+    // Show success
+    document.getElementById('intakeForm').style.display = 'none';
+    document.querySelector('.form-steps').style.display = 'none';
+    const suc = document.getElementById('formSuccess');
+    suc.classList.add('show');
+    suc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  } catch (err) {
+    console.error('[NewDawn] Form error:', err);
+    btn.disabled = false;
+    txt.style.display  = 'inline';
+    spin.style.display = 'none';
+    alert('Something went wrong — please try again or email us directly at hello@newdawnconsulting.com');
+  }
+});
+</script>
+
+</body>
+</html>
